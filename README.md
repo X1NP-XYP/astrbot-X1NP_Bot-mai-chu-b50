@@ -3,6 +3,7 @@
 给 AstrBot 用的**舞萌 DX / 中二节奏 Best 50 查分图**插件。
 
 > **开发署名与重要依赖说明**
+> - **Vibe Coding 声明**：本插件代码全部为 Vibe Coding 完成，可能存在未经人工审查的 Bug，请自行评估并在使用前注意备份数据。
 > - **开发署名**：本插件由 **DeepSeek 4.1 Flash** 初步构筑，由 **Gemini 4 Neon** 完善；舞萌 B50 分表生成器（`b50/magical/`）由 **Claude Opus 5.5** 开发。
 > - **二维码传分依赖**：本插件的获取二维码传分功能依赖另一个开源项目 **[xzadudu179/mai-arcade](https://github.com/xzadudu179/mai-arcade)**（MIT）：通过玩家二维码（SGWCMAID）从舞萌 DX 机台读取完整成绩并同步到查分器的工具，提供 CLI 与本地服务两种形态，实现了机台协议、`GetUserMusicApi` 完整成绩接口，并能够拿到 FC / FS 标识。
 > - **编译与 KeyChipID 说明**：出于隐私与合规考虑，本仓库与 Release **不附带**预编译的 `mai-arcade-server.exe`。如需使用机台扫码传分功能，请使用者自行从上文 [xzadudu179/mai-arcade](https://github.com/xzadudu179/mai-arcade) 项目拉取源码、填入自己的 KeyChipID / AimeChipID（格式参考 `AXXX-XXXXXXXXXXX`），并参照 [tools/REBUILD-mai-arcade.md](tools/REBUILD-mai-arcade.md) 本地编译后放入 `bin/` 目录（或在配置项 `arcade_bin` 中指定路径）。
