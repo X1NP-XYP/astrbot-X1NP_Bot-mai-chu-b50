@@ -1,0 +1,263 @@
+{
+  "x1np_owner_qq": {
+    "description": "自动取码传分指令（/x1np、/x1nptest）允许调用的管理员 QQ 号（留空则禁用该功能）",
+    "type": "string",
+    "default": "",
+    "hint": "填写允许调用 /x1np 与 /x1nptest 的管理员 QQ 号；留空时调用将提示未配置管理员 QQ。"
+  },
+  "x1np_cmd_desc": {
+    "description": "自动取码传分指令（/x1np）的自定义功能描述（用于帮助文本展示）",
+    "type": "string",
+    "default": "调用本地二维码桥接服务自动获取玩家二维码 → 同步水鱼成绩 → 生成 B50 分表（仅限已配置的管理员 QQ 调用）"
+  },
+  "x1np_test_cmd_desc": {
+    "description": "自动取码测试指令（/x1nptest）的自定义功能描述（用于帮助文本展示）",
+    "type": "string",
+    "default": "调用本地二维码桥接服务验证取码链路并回显打码结果，不更新成绩（仅限已配置的管理员 QQ 调用）"
+  },
+  "x1np_refusal_text": {
+    "description": "非管理员 QQ 调用 /x1np 或 /x1nptest 时的拒绝回复文案",
+    "type": "string",
+    "default": "该自动取码传分指令仅限管理员 QQ 调用；如需手动更新 B50，请使用 /b50 <SGWCMAID> 或 查查b <SGWCMAID>。"
+  },
+  "x1np_done_text": {
+    "description": "自动取码更新 B50 完成后的提示文案",
+    "type": "string",
+    "default": "自动获取二维码并更新 B50 分表完成！"
+  },
+  "x1np_bridge_url": {
+    "description": "本地二维码桥接服务地址",
+    "type": "string",
+    "default": "http://127.0.0.1:6197",
+    "hint": "需提供一个本地 HTTP 服务，接受 POST <url>/qr 请求并返回 {\"ok\": true, \"sgid\": \"SGWCMAID...\"}。"
+  },
+  "x1np_bridge_token": {
+    "description": "二维码桥接服务 Bearer 令牌（留空则读取令牌文件）",
+    "type": "string",
+    "default": ""
+  },
+  "x1np_bridge_token_file": {
+    "description": "二维码桥接服务令牌文件路径（留空则读取插件数据目录下的 x1np_bridge_token）",
+    "type": "string",
+    "default": ""
+  },
+  "x1np_timeout_seconds": {
+    "description": "等待二维码桥接服务返回 SGWCMAID 的超时时间（秒）",
+    "type": "int",
+    "default": 180
+  },
+  "lxns_developer_token": {
+    "description": "落雪查分器开发者 API 密钥（查询中二节奏用，可查任何人）",
+    "type": "string",
+    "default": "",
+    "hint": "到 https://maimai.lxns.net/developer 申请，填在请求头 Authorization 里的那串密钥。个人 API 密钥不能用于这里。"
+  },
+  "lxns_user_token": {
+    "description": "落雪个人 API 密钥（X-User-Token，只能查密钥主人自己）",
+    "type": "string",
+    "default": "",
+    "hint": "在 https://maimai.lxns.net/user/profile 生成。没有开发者密钥时可用它查自己的中二成绩；配置了 lxns_developer_token 后优先走开发者接口。"
+  },
+  "lxns_user_token_qq": {
+    "description": "个人 API 密钥对应的 QQ 号（可选）",
+    "type": "string",
+    "default": "",
+    "hint": "填了之后用这个 QQ 发 /chub50 会直接走个人接口；不填的话，先发一次 /b50绑定 中二 <好友码> 也能用个人密钥查。"
+  },
+  "divingfish_import_token": {
+    "description": "水鱼 Import-Token（全局兜底，只给 arcade_allowed_qqs 里的 QQ 用）",
+    "type": "string",
+    "default": "",
+    "hint": "登录水鱼 →「编辑个人资料」→ 生成。OAuth 是主逻辑；这里只作为没完成 /绑定水鱼 时的兜底。"
+  },
+  "divingfish_client_id": {
+    "description": "水鱼查分器 OAuth 应用 client_id（OAuth 上传用）",
+    "type": "string",
+    "default": "",
+    "hint": "在 https://auth.diving-fish.com/console 登记应用后获得；用户 /绑定水鱼 完成一次设备授权后，插件按 sub 换 5 分钟 Bearer 令牌上传。"
+  },
+  "divingfish_client_secret": {
+    "description": "水鱼查分器 OAuth 应用 client_secret（OAuth 上传用）",
+    "type": "string",
+    "default": "",
+    "hint": "与 client_id 配对，只保存在服务端配置里；不要发给用户。"
+  },
+  "divingfish_auth_base": {
+    "description": "水鱼 OAuth 服务地址",
+    "type": "string",
+    "default": "https://auth.diving-fish.com"
+  },
+  "arcade_enabled": {
+    "description": "启用机台扫码取分（SGWCMAID → 更新水鱼 → 生成 B50）",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后 /更新、/b50 <二维码>、/解绑ID 不可用。"
+  },
+  "arcade_allowed_qqs": {
+    "description": "允许使用扫码更新的 QQ 列表（英文逗号分隔，留空表示不限制）",
+    "type": "string",
+    "default": "",
+    "hint": "留空时所有人可扫码，但必须各自绑定 Import-Token；全局 divingfish_import_token 只会给这个列表里的 QQ 兜底。只给自己用就填自己的 QQ。"
+  },
+  "arcade_cooldown_seconds": {
+    "description": "同一 QQ 两次扫码更新的冷却时间（秒）",
+    "type": "int",
+    "default": 180,
+    "hint": "这只是两次请求之间的短冷却；成功上传后的 10 分钟保护见 arcade_update_cooldown_seconds。"
+  },
+  "arcade_update_cooldown_seconds": {
+    "description": "同一用户同一账号成功取分后的上传保护时间（秒，默认 600）",
+    "type": "int",
+    "default": 600,
+    "hint": "成功更新水鱼后的 10 分钟内拒绝新的二维码更新，提示「请勿重复上传成绩，10分钟后再试」，防止重复上号/未登出导致的封号或 IP 风控；设为 0 关闭。"
+  },
+  "arcade_protocol_version": {
+    "description": "机台协议版本",
+    "type": "string",
+    "default": "1.55",
+    "hint": "游戏更新后如果一直读不到成绩，可尝试 1.53 / 1.55（需与 mai-arcade 支持列表一致）。"
+  },
+  "arcade_timeout_seconds": {
+    "description": "单次扫码操作的超时时间（秒）",
+    "type": "int",
+    "default": 240
+  },
+  "arcade_rate_burst": {
+    "description": "机台服务限频窗口内允许的请求数",
+    "type": "int",
+    "default": 30,
+    "hint": "每次出图消耗 2 次（校验 + 同步），群里人多时不要设得太小。"
+  },
+  "arcade_bin": {
+    "description": "mai-arcade-server 程序路径（留空用插件 bin 目录下的版本）",
+    "type": "string",
+    "default": ""
+  },
+  "arcade_log_level": {
+    "description": "机台服务日志级别",
+    "type": "string",
+    "default": "info",
+    "hint": "debug / info / warn / error，日志写在 plugin_data/astrbot_plugin_maimai_b50/logs/mai-arcade.log。"
+  },
+  "cooldown_seconds": {
+    "description": "同一会话两次查分的冷却时间（秒）",
+    "type": "int",
+    "default": 15,
+    "hint": "防止群里刷指令触发查分器限流，0 表示不限制。"
+  },
+  "data_cache_seconds": {
+    "description": "查分结果缓存时间（秒）",
+    "type": "int",
+    "default": 60,
+    "hint": "同一账号在缓存时间内重复查询会直接用缓存，不再请求查分器。"
+  },
+  "request_timeout": {
+    "description": "请求查分器的超时时间（秒）",
+    "type": "int",
+    "default": 15
+  },
+  "enable_plain_trigger": {
+    "description": "允许不带斜杠的纯文本指令（查查b、wmb50、zeb50 等）",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后只能用 /maib50、/chub50 这类带唤醒前缀的指令。"
+  },
+  "fetch_assets": {
+    "description": "下载曲绘、名牌、角色立绘",
+    "type": "bool",
+    "default": true,
+    "hint": "关闭后所有曲绘都是占位图，适合离线或不想联网取图的环境。"
+  },
+  "show_song_id": {
+    "description": "在成绩卡片上显示曲目 ID",
+    "type": "bool",
+    "default": false
+  },
+  "background_image": {
+    "description": "自定义分表背景图路径（留空使用 PRISM PLUS/2026 魔法渐变）",
+    "type": "string",
+    "default": "",
+    "hint": "建议使用竖图，会按 cover 方式裁切。"
+  },
+  "magical_title": {
+    "description": "PRISM PLUS/2026 分表上显示的称号（留空使用默认称号）",
+    "type": "string",
+    "default": ""
+  },
+  "magical_title_rarity": {
+    "description": "PRISM PLUS/2026 称号稀有度",
+    "type": "string",
+    "default": "normal",
+    "options": ["normal", "bronze", "silver", "gold", "rainbow"]
+  },
+  "magical_version_name": {
+    "description": "PRISM PLUS/2026 分表版本名",
+    "type": "string",
+    "default": "PRISM PLUS/2026"
+  },
+  "magical_logo_image": {
+    "description": "自定义 B50 分表左上角 LOGO 图片路径（留空则不显示图片，改为绘制生成器默认文字描述）",
+    "type": "string",
+    "default": "",
+    "hint": "本插件不附带任何商业游戏 LOGO 图片；留空时使用生成器默认文字描述（或下方 magical_logo_text），如需图片请填写本地 PNG 路径。"
+  },
+  "magical_logo_text": {
+    "description": "自定义 B50 分表左上角 LOGO 替代文字（未使用 LOGO 图片时生效，留空默认显示 BEST 50）",
+    "type": "string",
+    "default": "",
+    "hint": "当 magical_logo_image 留空（且未放入自定义图片）时，左上角主标题将显示该文字。"
+  },
+  "magical_use_custom_footer": {
+    "description": "启用自定义 B50 分表页脚标识（关闭时保留默认 X1NP Bot 标识，开启时使用下方自定义标识）",
+    "type": "bool",
+    "default": false
+  },
+  "magical_footer_text": {
+    "description": "自定义 B50 分表页脚标识文字（开启 magical_use_custom_footer 后生效）",
+    "type": "string",
+    "default": "Generated By AstrBot B50"
+  },
+  "help_image_path": {
+    "description": "自定义帮助图片路径（留空则使用插件内置的 docs/maimai-b50-guide.png）",
+    "type": "string",
+    "default": "",
+    "hint": "留空即使用插件自带的 docs/maimai-b50-guide.png；指定路径且文件不存在时回退文本帮助。"
+  },
+  "font_main": {
+    "description": "中文字体文件路径（留空自动使用系统微软雅黑/黑体）",
+    "type": "string",
+    "default": "",
+    "hint": "需要是 .ttf/.ttc/.otf，例如 C:\\Windows\\Fonts\\msyhbd.ttc。"
+  },
+  "font_num": {
+    "description": "数字/英文字体文件路径（留空自动使用 Bahnschrift 等）",
+    "type": "string",
+    "default": ""
+  },
+  "keep_render_files": {
+    "description": "保留最近生成的分表图片数量",
+    "type": "int",
+    "default": 20,
+    "hint": "图片保存在 data/plugin_data/astrbot_plugin_maimai_b50/render 下，超出后自动删除最旧的。"
+  },
+  "divingfish_api_base": {
+    "description": "水鱼查分器接口地址",
+    "type": "string",
+    "default": "https://www.diving-fish.com/api/maimaidxprober"
+  },
+  "lxns_api_base": {
+    "description": "落雪查分器接口地址",
+    "type": "string",
+    "default": "https://maimai.lxns.net/api/v0"
+  },
+  "lxns_assets_base": {
+    "description": "落雪游戏资源 CDN 地址（曲绘/名牌/角色）",
+    "type": "string",
+    "default": "https://assets2.lxns.net"
+  },
+  "divingfish_covers_base": {
+    "description": "水鱼曲绘封面地址",
+    "type": "string",
+    "default": "https://www.diving-fish.com/covers"
+  }
+}

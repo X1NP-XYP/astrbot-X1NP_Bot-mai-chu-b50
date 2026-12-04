@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+tests/_out/
+.preview/
+preview/
+data/
+bin/mai-arcade-server
+bin/mai-arcade-server.exe
+bin/*.old-*

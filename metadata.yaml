@@ -1,0 +1,4 @@
+name: astrbot_plugin_maimai_b50
+desc: 舞萌 DX / 中二节奏 Best50 查分图（水鱼 + 落雪，舞萌为 MAGiCAL 渲染），支持 OAuth 扫码更新水鱼成绩与 B50 锐评
+author: x1np
+version: 1.10.0
